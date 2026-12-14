@@ -8,6 +8,21 @@ const circleDates = [
   { label: 'December 26, 2026', start: '2026-12-26T18:00:00-05:00', end: '2026-12-26T20:00:00-05:00', sliding: 'https://book.stripe.com/7sY7sKcyi6FtfmTcDfcMM07', general: 'https://book.stripe.com/aFaeVcaqa0h57UrbzbcMM05', payForward: 'https://book.stripe.com/6oU5kCbue2pd1w31YBcMM06' },
 ];
 
+const season2027 = [
+  { month: 'January', day: '23', time: '6:00 to 8:00 PM', place: 'Emerald City Plant Shop, Norwood' },
+  { month: 'February', day: '20', time: '6:00 to 8:00 PM', place: 'Emerald City Plant Shop, Norwood' },
+  { month: 'March', day: '20', time: '6:00 to 8:00 PM', place: 'Emerald City Plant Shop, Norwood' },
+  { month: 'April', day: '17', time: '6:00 to 8:00 PM', place: 'Emerald City Plant Shop, Norwood' },
+  { month: 'May', day: '22', time: 'Time to be announced', place: 'Location to be announced' },
+  { month: 'June', day: '19', time: 'At the Xhale retreat', place: 'Gili Air, Indonesia', note: 'Retreat guests only', ctaText: 'Join us at Xhale', ctaHref: 'https://xhaleretreat.com' },
+  { month: 'July', day: '17', time: '7:00 to 9:00 PM', place: 'Milton, MA, outdoors', note: 'Address sent after booking' },
+  { month: 'August', day: '14', time: '7:00 to 9:00 PM', place: 'Milton, MA, outdoors', note: 'Address sent after booking' },
+  { month: 'September', day: '18', time: '7:00 to 9:00 PM', place: 'Milton, MA, outdoors', note: 'Address sent after booking' },
+  { month: 'October', day: '16', time: '7:00 to 9:00 PM', place: 'Milton, MA, outdoors', note: 'Address sent after booking' },
+  { month: 'November', day: '13', time: '6:00 to 8:00 PM', place: 'Location to be announced' },
+  { month: 'December', day: '11', time: '6:00 to 8:00 PM', place: 'Location to be announced' },
+];
+
 const eventSchema = {
   '@context': 'https://schema.org',
   '@graph': circleDates.map((d) => ({
@@ -124,6 +139,131 @@ const eventSchema = {
     <p style="font-size: 0.9rem; opacity: 0.9; margin: 0;">Free street parking is available along Washington Street.</p>
   </div>
 </section>
+
+<section class="section-tight" id="season-2027">
+  <div class="wrap center mx-auto" style="max-width: 720px;">
+    <p class="eyebrow">2027 Season</p>
+    <h2>2027 Full Moon Healing Circles</h2>
+    <p class="subhead mx-auto">Gather with us each month under the full moon for breath, sound, reflection and release. Donation based.</p>
+  </div>
+
+  <div class="wrap">
+    <ul class="moon-year">
+      {season2027.map((d) => (
+        <li class="moon-row">
+          <div class="moon-when">
+            <span class="moon-month">{d.month}</span>
+            <span class="moon-day">{d.day}</span>
+          </div>
+          <div class="moon-where">
+            <p class="moon-time">{d.time}</p>
+            <p class="moon-place">{d.place}</p>
+            {d.note && <p class="moon-note">{d.note}</p>}
+          </div>
+          <div class="moon-action">
+            {d.ctaHref
+              ? <a href={d.ctaHref} target="_blank" rel="noopener" class="moon-link">{d.ctaText}</a>
+              : <span class="moon-soon">Tickets coming soon</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="moon-tiers">Sliding scale $11.11 &middot; General $33.33 &middot; Pay it forward $44.44</p>
+  </div>
+</section>
+
+<style>
+  .moon-year {
+    list-style: none;
+    margin: 44px auto 0;
+    padding: 0;
+    max-width: 820px;
+    border-top: 1px solid rgba(52, 81, 91, 0.14);
+  }
+  .moon-row {
+    display: grid;
+    grid-template-columns: 152px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 14px;
+    border-bottom: 1px solid rgba(52, 81, 91, 0.14);
+    transition: background-color var(--duration-medium) var(--ease-smoke);
+  }
+  .moon-row:hover { background: var(--inner-light); }
+  .moon-when { display: flex; align-items: baseline; gap: 8px; }
+  .moon-month {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    width: 90px;
+  }
+  .moon-day {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--clay);
+  }
+  .moon-where p { margin: 0; }
+  .moon-time {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--deep-blue);
+  }
+  .moon-place { font-size: 0.92rem; color: var(--deep-blue); opacity: 0.85; }
+  .moon-note {
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 2px !important;
+    font-style: italic;
+  }
+  .moon-soon {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 10px 22px;
+    border: 1px solid rgba(93, 132, 145, 0.55);
+    border-radius: 2px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .moon-link {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 10px 22px;
+    border: 1px solid var(--clay);
+    border-radius: 2px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clay);
+    text-decoration: none;
+    transition: background-color var(--duration-medium) var(--ease-smoke), color var(--duration-medium) var(--ease-smoke);
+  }
+  .moon-link:hover { background: var(--clay); color: var(--ivory); }
+  .moon-tiers {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: var(--slate);
+  }
+  @media (max-width: 720px) {
+    .moon-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: center;
+      padding: 22px 10px;
+    }
+    .moon-when { justify-content: center; }
+    .moon-month { width: auto; }
+    .moon-action { margin-top: 4px; }
+  }
+</style>
 
 <section class="section-tight">
   <div class="wrap center mx-auto" style="max-width: 640px;">
